@@ -333,6 +333,7 @@ use SlevomatCodingStandard\Sniffs\PHP\UselessSemicolonSniff;
 use SlevomatCodingStandard\Sniffs\Strings\DisallowVariableParsingSniff;
 use SlevomatCodingStandard\Sniffs\TypeHints\ParameterTypeHintSniff;
 use SlevomatCodingStandard\Sniffs\TypeHints\PropertyTypeHintSniff;
+use SlevomatCodingStandard\Sniffs\TypeHints\RequireTrailingCommaInArrayShapeSniff;
 use SlevomatCodingStandard\Sniffs\TypeHints\ReturnTypeHintSniff;
 use SlevomatCodingStandard\Sniffs\TypeHints\UselessConstantTypeHintSniff;
 use SlevomatCodingStandard\Sniffs\Variables\DisallowVariableVariableSniff;
@@ -1233,6 +1234,10 @@ abstract class AbstractConfigSet
 
         if ($this->isMinSlevomatVersion('8.28')) {
             $rules[TraitUseOrderSniff::class] = true;
+        }
+
+        if ($this->isMinSlevomatVersion('8.32')) {
+            $rules[RequireTrailingCommaInArrayShapeSniff::class] = true;
         }
 
         if ($this->typeInfer) {
