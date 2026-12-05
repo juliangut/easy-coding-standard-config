@@ -16,6 +16,7 @@ use Jgut\ECS\Config\ConfigSet82;
 use Jgut\ECS\Config\ConfigSet83;
 use Jgut\ECS\Config\ConfigSet84;
 use Jgut\ECS\Config\ConfigSet85;
+use Jgut\ECS\Config\ConfigSet86;
 use Lcobucci\Clock\SystemClock;
 use PHP_CodeSniffer\Sniffs\Sniff;
 use PhpCsFixer\Fixer\FixerInterface;
@@ -37,6 +38,7 @@ final class ConfigSetTest extends TestCase
         yield 'ConfigSet83' => [ConfigSet83::class, '8.3.0'];
         yield 'ConfigSet84' => [ConfigSet84::class, '8.4.0'];
         yield 'ConfigSet85' => [ConfigSet85::class, '8.5.0'];
+        yield 'ConfigSet86' => [ConfigSet86::class, '8.6.0'];
     }
 
     /**
