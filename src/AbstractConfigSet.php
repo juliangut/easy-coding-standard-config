@@ -483,11 +483,21 @@ abstract class AbstractConfigSet
             }
         }
 
-        $ecsConfig->skip(array_merge(
-            $skipRules,
-            $this->getSkips(),
-            $this->additionalSkips,
-        ));
+        // Split to fit ECSConfig::skip() types, successive calls are merged
+        $skipList = $skipRules;
+        $skipMap = [];
+        foreach (array_merge($this->getSkips(), $this->additionalSkips) as $key => $value) {
+            if (\is_int($key)) {
+                if (\is_string($value)) {
+                    $skipList[] = $value;
+                }
+            } elseif (!\is_string($value)) {
+                $skipMap[$key] = $value;
+            }
+        }
+
+        $ecsConfig->skip($skipList);
+        $ecsConfig->skip($skipMap);
 
         return $this;
     }

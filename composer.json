@@ -33,7 +33,7 @@
     },
     "require-dev": {
         "juliangut/phpstan-config": "dev-master",
-        "overtrue/phplint": "^9.8",
+        "overtrue/phplint": "^9.8 !=9.8.4",
         "phpcompatibility/php-compatibility": "^10.0@alpha",
         "phpmd/phpmd": "^3.0",
         "phpunit/phpunit": "^11.5|^12.5|^13.4",
